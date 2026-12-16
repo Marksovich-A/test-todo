@@ -20,12 +20,9 @@ function Card({ item, setTask }) {
   };
 
   return (
-    <li
-      className={`flex justify-between items-center ${item.completed ? "opacity-60 line-through" : ""}
-      border px-3 py-1 rounded-lg mb-2 border-gray-300`}
-    >
+    <li className="flex justify-between items-center border px-3 py-1 rounded-lg mb-2 border-gray-300">
       <div>
-        <h2 className="font-bold text-xl">{item.title}</h2>
+        <h2 className={item.completed ? "opacity-60 line-through" : ""}>{item.title}</h2>
         {item.description && (
           <p className="opacity-30 text-xs">{item.description}</p>
         )}
@@ -82,20 +79,20 @@ function Card({ item, setTask }) {
       {showEdit && (
         <Modal  onClose={() => setShowedit(false)}>
           <label>
-            Sarlavha
+            Sarlavha:
             <input
             onChange={(e) => setEditTitle(e.target.value)}
-              className="w-full border border-gray-600 rounded-md mb-2"
+              className="w-full border border-gray-300 rounded-lg px-3 py-1 focus:outline-none focus:border-blue-500"
               type="text"
               value={editTitle}
             />
           </label>
 
           <label>
-            Amallar
+            Amallar:
             <input
             onChange={(e) => setEditDesc(e.target.value)}
-              className="w-full border border-gray-600 rounded-md mb-2"
+              className="w-full border border-gray-300 rounded-lg px-3 py-1 mb-3 focus:outline-none focus:border-blue-500"
               type="text"
               value={editDesc}
             />
