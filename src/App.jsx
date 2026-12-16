@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Cards from './component/Cards'
+import { useLocalStorage } from './component/hooks/useLocalStorageHooks'
 
 
 function App() {
@@ -10,7 +11,7 @@ function App() {
   const [error, setError] = useState("")
 
 
-  const [task, setTask] = useState([])
+  const [task, setTask] = useLocalStorage("task", [])
 
   const handleSubmit = (e) => {
     e.preventDefault()
